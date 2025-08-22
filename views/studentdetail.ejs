@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Students</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+    th {
+      background: #007BFF;
+      color: white;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    tr:hover {
+      background: #f1f7ff;
+    }
+    img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>All Student Records</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Profile Picture</th>
+          <th>Student ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>DOB</th>
+          <th>Gender</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach(student => { %>
+          <tr>
+            <td>
+              <% if (student.profilePicture) { %>
+                <img src="<%= student.profilePicture %>" width="50" height="50" alt="Profile">
+              <% } else { %>
+                N/A
+              <% } %>
+            </td>
+            <td><%= student.studentId %></td>
+            <td><%= student.firstName %> <%= student.middleName %> <%= student.lastName %></td>
+            <td><%= student.studentEmail %></td>
+            <td><%= student.dob ? student.dob.toDateString() : 'N/A' %></td>
+            <td><%= student.gender %></td>
+            <td><%= student.studentNumber %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

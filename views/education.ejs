@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=stethoscope_check" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="profile-pic"></div>
+    <h2> Name</h2>
+    <button>View Profile</button>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/studentdetail">New Admission</a></li>
+        <li><a href="/studentInfo">Students Detail</a></li>
+      </ul>
+  </div>
+  <div class="main-content">
+    <nav class="top-navbar">
+      <span class="navbar-title">Admission portal</span>
+      <div class="navbar-links">
+        <a href="http://localhost:3000/studentdetail">Personal Info</a>
+        <a href="http://localhost:3000/education">Education details</a>
+        <a href="http://localhost:3000/fees">Fee detail</a>
+      </div>
+    </nav>
+    <form action="/submitEducation" method="POST" enctype="multipart/form-data">
+      <h3> Class 10th Details</h3>
+      <div class="card-std">
+        <div class="center-wraper">
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Class 10th board</label>
+                <select name="class10Board">
+                  <option>CBSE</option>
+                  <option>Karnataka State</option>
+                  <option>Kerala Board</option>
+                  <option>ICSE</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>School State</label>
+                <select name="schoolState">
+                  <option>Karnataka</option>
+                  <option>Assam</option>
+                  <option>Kerala</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>School District</label>
+                <select name="schoolDistrict">
+                  <option>Yadgir</option>
+                  <option>Vijaynagar</option>
+                  <option>Ballari</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Passing Year</label>
+                <select name="class10PassingYear">
+                  <option>2021</option>
+                  <option>2022</option>
+                  <option>2023</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option>2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Class 10th Roll Number</label>
+                <input type="number" name="class10Roll" placeholder="Roll Number">
+              </div>
+              <div class="form-group">
+                <label>Total Marks</label>
+                <input type="number" name="class10TotalMarks" placeholder="Total marks">
+              </div>
+              <div class="form-group">
+                <label>Obtained Marks</label>
+                <input type="number" name="class10ObtainedMarks" placeholder="Obtained Marks">
+              </div>
+              <div class="form-group">
+                <label>Percentage</label>
+                <input type="number" name="class10Percentage" placeholder="Percentage">
+              </div>
+              <div class="form-group">
+                <label>Upload 10th Score Card</label>
+                <input type="file" name="class10File" id="upload-pict" class="upload-intput">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <h3>Class 12th Details</h3>
+      <div class="card-std">
+        <div class="center-wraper">
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>12th Board</label>
+                <input type="text" name="class12Board" placeholder="12th Board">
+              </div>
+              <div class="form-group">
+                <label>College State</label>
+                <select name="collegeState">
+                  <option>Karnataka</option>
+                  <option>Assam</option>
+                  <option>Kerala</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>College District</label>
+                <select name="collegeDistrict">
+                  <option>Yadgir</option>
+                  <option>Vijaynagar</option>
+                  <option>Ballari</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Passing Year</label>
+                <select name="class12PassingYear">
+                  <option>2021</option>
+                  <option>2022</option>
+                  <option>2023</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option>2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Class 12th Roll Number</label>
+                <input type="number" name="class12Roll" placeholder="Roll Number">
+              </div>
+              <div class="form-group">
+                <label>Total Marks</label>
+                <input type="number" name="class12TotalMarks" placeholder="Total marks">
+              </div>
+              <div class="form-group">
+                <label>Obtained Marks</label>
+                <input type="number" name="class12ObtainedMarks" placeholder="Obtained Marks">
+              </div>
+              <div class="form-group">
+                <label>Percentage</label>
+                <input type="number" name="class12Percentage" placeholder="Percentage">
+              </div>
+              <div class="form-group">
+                <label>Upload 12th Score Card</label>
+                <input type="file" name="class12File" id="upload-pict" class="upload-intput">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <h3>NEET Details</h3>
+      <div class="card-std">
+        <div class="center-wraper">
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>NEET Roll Number</label>
+                <input type="number" name="neetRoll" placeholder="Neet Roll Number">
+              </div>
+              <div class="form-group">
+                <label>NEET Score</label>
+                <input type="number" name="neetScore" placeholder="Neet Score">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select name="neetCategory">
+                  <option>--Category--</option>
+                  <option>General</option>
+                  <option>OBC</option>
+                  <option>SC/ST</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>NEET Year Of Appearance</label>
+                <input type="number" name="neetYear" placeholder="Year">
+              </div>
+              <div class="form-group">
+                <label>Upload NEET Score Card</label>
+                <input type="file" name="neetFile" id="upload-pict" class="upload-intput">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>    
+      <div style="text-align:center; margin: 20px;">
+        <button type="submit" style="padding: 10px 30px;">Submit</button>
+      </div>
+    </form>
+    

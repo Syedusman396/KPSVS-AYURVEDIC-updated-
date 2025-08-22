@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fee Detail | Search</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .container {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 28px;
+  background: #E9dfd8;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb; /* subtle border */
+}
+
+.row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap; /* mobile responsive */
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 12px 0;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e293b; /* slate-800 */
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  border-radius: 12px;
+  background: #f9fafb; /* light background */
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb; /* blue */
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  background: #fff;
+}
+
+/* Buttons */
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: linear-gradient(90deg, #2563eb, #16a34a); /* blue → green */
+  color: #fff;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Heading */
+h1 {
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b; /* dark slate */
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fee Details</h1>
+    <p>Enter Student ID and Name to view fee details</p>
+    <form action="/fees/search" method="POST">
+      <div class="row">
+        <div class="field">
+          <label>Student ID</label>
+          <input type="text" name="studentId" placeholder="e.g., 1BM22CS123" required>
+        </div>
+        <div class="field">
+          <label>Name</label>
+          <input type="text" name="name" placeholder="e.g., Rohan Kumar" required>
+        </div>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>

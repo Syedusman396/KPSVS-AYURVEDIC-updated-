@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Receipt</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial,sans-serif;padding:24px}
+    .card{max-width:720px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;padding:20px}
+    .row{display:flex;justify-content:space-between;margin:6px 0}
+    .muted{color:#6b7280}
+    .heading{font-size:20px;margin-bottom:14px}
+    .bar{height:1px;background:#e5e7eb;margin:12px 0}
+    .right{text-align:right}
+    .print{margin-top:14px}
+    button{padding:10px 14px;border:1px solid #ddd;border-radius:10px;cursor:pointer;background:#f4f4f5}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heading">Fee Receipt</div>
+
+    <div class="row"><div class="muted">Name</div><div><%= fee.name %></div></div>
+    <div class="row"><div class="muted">USN / Student ID</div><div><%= fee.studentId %></div></div>
+    <div class="row"><div class="muted">Course</div><div><%= fee.course %></div></div>
+    <div class="row"><div class="muted">Semester</div><div><%= fee.sem %></div></div>
+
+    <div class="bar"></div>
+
+    <div class="row"><div>Total Fees</div><div>₹ <%= fee.totalFees.toLocaleString() %></div></div>
+    <div class="row"><div>Paid</div><div>₹ <%= fee.paid.toLocaleString() %></div></div>
+    <div class="row"><div>Due</div><div>₹ <%= (fee.totalFees - fee.paid < 0 ? 0 : fee.totalFees - fee.paid).toLocaleString() %></div></div>
+    <div class="row"><div>Due Date</div><div><%= new Date(fee.dueDate).toLocaleDateString() %></div></div>
+
+    <div class="bar"></div>
+
+    <div class="row"><div class="muted">Generated on</div><div><%= new Date().toLocaleString() %></div></div>
+    <div class="print"><button onclick="window.print()">Print / Save as PDF</button></div>
+  </div>
+</body>
+</html>

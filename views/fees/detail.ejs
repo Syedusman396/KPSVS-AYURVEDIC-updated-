@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fee Detail</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+   .wrap {
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 24px;
+  background:#E9dfd8;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+/* Two column form grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.label {
+  font-weight: 600;
+  color: #1e293b; /* slate-800 */
+  font-size: 14px;
+}
+
+.value,
+input,
+select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  border-radius: 12px;
+  background: #f9fafb; /* light gray */
+  transition: all 0.2s ease;
+}
+
+.value:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb; /* blue */
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.primary {
+  background: linear-gradient(90deg, #2563eb, #16a34a); /* blue → green */
+  color: #fff;
+}
+
+.ghost {
+  background: #f1f5f9; /* gray-100 */
+  color: #1e293b;
+}
+
+/* Error box */
+.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* Inline form (like payment input + button) */
+form.inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input[type="number"] {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  border-color: #16a34a; /* green */
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Fee Details</h2>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+      <a href="/fees" class="btn ghost">Back</a>
+    <% } else if (fee) { %>
+      <div class="grid">
+        <div>
+          <div class="label">Name</div>
+          <div class="value"><%= fee.name %></div>
+        </div>
+        <div>
+          <div class="label">USN / Student ID</div>
+          <div class="value"><%= fee.studentId %></div>
+        </div>
+
+        <div>
+          <div class="label">Course</div>
+          <div class="value"><%= fee.course %></div>
+        </div>
+        <div>
+          <div class="label">Sem</div>
+          <div class="value"><%= fee.sem %></div>
+        </div>
+
+        <div>
+          <div class="label">Total Fees</div>
+          <div class="value">₹ <%= fee.totalFees.toLocaleString() %></div>
+        </div>
+        <div>
+          <div class="label">Paid</div>
+          <div class="value">₹ <%= fee.paid.toLocaleString() %></div>
+        </div>
+
+        <div>
+          <div class="label">Due</div>
+          <div class="value">₹ <%= (fee.totalFees - fee.paid < 0 ? 0 : fee.totalFees - fee.paid).toLocaleString() %></div>
+        </div>
+        <div>
+          <div class="label">Due date</div>
+          <div class="value"><%= new Date(fee.dueDate).toLocaleDateString() %></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <form class="inline" action="/fees/<%= fee._id %>/pay" method="POST">
+          <input type="number" min="1" name="amount" step="1" placeholder="Amount">
+          <input type="text" name="mode" placeholder="Mode (online/offline)">
+          <button class="btn primary" type="submit">Pay Now</button>
+        </form>
+        <a class="btn ghost" href="/fees/<%= fee._id %>/receipt" target="_blank">Download receipt</a>
+      </div>
+
+      <h3 style="margin-top:26px;">Payments</h3>
+      <ul>
+        <% if (fee.payments && fee.payments.length) { %>
+          <% fee.payments.slice().reverse().forEach(p => { %>
+            <li>
+              ₹ <%= p.amount %> • <%= p.mode || 'offline' %> • <%= new Date(p.on).toLocaleString() %> <%= p.note ? ('• ' + p.note) : '' %>
+            </li>
+          <% }) %>
+        <% } else { %>
+          <li>No payments recorded.</li>
+        <% } %>
+      </ul>
+    <% } %>
+  </div>
+</body>
+</html>

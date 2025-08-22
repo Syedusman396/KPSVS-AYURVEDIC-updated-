@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "body-parser": "^2.2.0",
+    "ejs": "^3.1.10",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.1.0",
+    "faker": "^6.6.6",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.15.0",
+    "multer": "^2.0.0",
+    "nodemon": "^3.1.10"
+  }
+}
